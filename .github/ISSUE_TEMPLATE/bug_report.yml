@@ -1,0 +1,33 @@
+name: Bug Report
+description: Report a defect in the extension, API, or scoring behavior.
+title: '[Bug]: '
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please provide reproducible details.
+  - type: input
+    id: area
+    attributes:
+      label: Component
+      placeholder: apps/api, apps/extension, packages/scoring, etc.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true

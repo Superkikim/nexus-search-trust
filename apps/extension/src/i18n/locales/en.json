@@ -1,0 +1,10 @@
+{
+  "warning.title": "Community caution signal",
+  "warning.body": "This domain was reported as potentially misleading or potentially low relevance.",
+  "warning.continue": "Continue anyway",
+  "warning.back": "Go back",
+  "warning.manage": "Manage local trust settings",
+  "signal.reported_misleading": "Reported as potentially misleading",
+  "signal.potentially_low_relevance": "Potentially low relevance",
+  "signal.community_caution_signal": "Community caution signal"
+}

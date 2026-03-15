@@ -1,0 +1,29 @@
+{
+  "manifest_version": 2,
+  "name": "Nexus Search Trust",
+  "version": "0.1.0",
+  "description": "Community caution signals for potentially misleading search-result pages.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "webNavigation",
+    "<all_urls>",
+    "https://nexus-prod.dev/*",
+    "http://localhost:8787/*"
+  ],
+  "background": {
+    "scripts": ["dist/background/index.js"],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_title": "Nexus Search Trust"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.google.com/search*", "*://*.bing.com/search*", "*://*.duckduckgo.com/*"],
+      "js": ["dist/content/serp.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": ["dist/content/warning-interstitial.js"]
+}
