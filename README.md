@@ -111,4 +111,6 @@ See:
 
 ## License
 
-Apache-2.0. Chosen to preserve broad adoption while providing explicit patent grant protections for community and commercial users.
+GPL-3.0-or-later with an additional author notice, aligned with `nexus-ai-chat-importer`.
+
+This keeps the project open source and shareable, while preserving your ability as copyright holder to offer commercial licensing separately in the future (dual-licensing model).
