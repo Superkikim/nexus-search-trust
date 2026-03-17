@@ -77,7 +77,7 @@ pnpm --filter @nexus-search-trust/api dev
 pnpm --filter @nexus-search-trust/extension build
 ```
 
-Load `apps/extension/public/manifest.json` as a temporary Firefox add-on.
+Load `apps/extension/dist/manifest.json` as a temporary Firefox add-on after running the extension build.
 
 ## Required docs
 

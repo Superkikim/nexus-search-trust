@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const DEFAULT_API_BASE_URL = 'http://localhost:8787';
+export const DEFAULT_API_BASE_URL = 'https://api.nexus-prod.dev';
 
 const appEnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),

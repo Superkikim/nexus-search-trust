@@ -8,16 +8,37 @@ function collectCandidateDomains(): string[] {
   return anchors
     .map((anchor) => anchor.getAttribute('href'))
     .filter((href): href is string => Boolean(href && href.startsWith('http')))
-    .map((href) => normalizeDomainInput(href).canonicalDomain)
+    .flatMap((href) => {
+      try {
+        return [normalizeDomainInput(href).canonicalDomain];
+      } catch {
+        return [];
+      }
+    })
     .slice(0, 40);
 }
 
 function applyBadge(domain: string, text: string) {
-  const selector = `a[href*="${domain}"]`;
-  const candidates = Array.from(document.querySelectorAll(selector)).slice(0, 5);
+  const anchors = Array.from(document.querySelectorAll('a[href]')).filter((anchor) => {
+    const href = anchor.getAttribute('href');
+    if (!href || !href.startsWith('http')) {
+      return false;
+    }
 
-  for (const node of candidates) {
+    try {
+      return normalizeDomainInput(href).canonicalDomain === domain;
+    } catch {
+      return false;
+    }
+  });
+
+  for (const node of anchors.slice(0, 5)) {
+    if (node.querySelector('[data-nst-serp-badge="1"]')) {
+      continue;
+    }
+
     const badge = document.createElement('span');
+    badge.setAttribute('data-nst-serp-badge', '1');
     badge.textContent = ` ${text}`;
     badge.style.marginLeft = '6px';
     badge.style.padding = '2px 6px';

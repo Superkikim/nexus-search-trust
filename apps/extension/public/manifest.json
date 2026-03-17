@@ -8,6 +8,7 @@
     "tabs",
     "webNavigation",
     "<all_urls>",
+    "https://api.nexus-prod.dev/*",
     "https://nexus-prod.dev/*",
     "http://localhost:8787/*"
   ],
@@ -16,7 +17,8 @@
     "persistent": true
   },
   "browser_action": {
-    "default_title": "Nexus Search Trust"
+    "default_title": "Nexus Search Trust",
+    "default_popup": "dist/popup/popup.html"
   },
   "content_scripts": [
     {
@@ -25,5 +27,8 @@
       "run_at": "document_idle"
     }
   ],
-  "web_accessible_resources": ["dist/content/warning-interstitial.js"]
+  "web_accessible_resources": [
+    "dist/content/warning-interstitial.html",
+    "dist/content/warning-interstitial.js"
+  ]
 }

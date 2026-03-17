@@ -8,9 +8,17 @@ declare const browser: {
   tabs: {
     create(details: { url: string }): Promise<void>;
     update(tabId: number, details: { url?: string }): Promise<void>;
+    query(details: {
+      active: boolean;
+      currentWindow: boolean;
+    }): Promise<Array<{ id?: number; url?: string }>>;
   };
   runtime: {
     getURL(path: string): string;
+    sendMessage<T>(message: unknown): Promise<T>;
+    onMessage: {
+      addListener(callback: (message: unknown) => unknown): void;
+    };
   };
   webNavigation: {
     onBeforeNavigate: {

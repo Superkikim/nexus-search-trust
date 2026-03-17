@@ -37,4 +37,19 @@ describe('evaluateWarningDecision', () => {
     expect(decision.shouldWarn).toBe(true);
     expect(decision.reasons).toContain('community_signal');
   });
+
+  it('does not warn when local bypass is active', () => {
+    const decision = evaluateWarningDecision(
+      'https://example.com',
+      {
+        canonicalDomain: 'example.com',
+        blacklisted: true,
+        allowBypassUntil: new Date(Date.now() + 10 * 60 * 1000).toISOString(),
+        updatedAt: new Date().toISOString(),
+      },
+      null,
+    );
+
+    expect(decision.shouldWarn).toBe(false);
+  });
 });
